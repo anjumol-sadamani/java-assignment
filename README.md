@@ -92,3 +92,12 @@ Using **IntelliJ**, in case the generated code is not recognized and you have co
 - `POST /warehouse` returns `200` instead of `201`. The code generator doesn't copy status codes from the OpenAPI file, so the default `200` is used. Fixing this would need a change to the spec or the generator.
 - `/warehouse/{id}` uses the database id. GET only returns active warehouses. An unknown, non-numeric or already archived id returns `404`.
 - Replace (`POST /warehouse/{businessUnitCode}/replacement`) takes the business unit code from the URL. A code in the request body is ignored.
+## Bonus: fulfilment (warehouse → product → store)
+
+- `POST /fulfilment` with `{ "storeId": 1, "productId": 2, "warehouseBusinessUnitCode": "MWH.001" }` links a warehouse to a product for a store. `GET /fulfilment` lists all links.
+- Responses: `201` created, `400` missing field or a limit is reached, `404` unknown store, product or warehouse (archived warehouses count as unknown), `409` the same link already exists.
+- Missing or blank fields are rejected by Bean Validation, so that `400` uses Quarkus' validation error format instead of the `{"error": ...}` format of the other errors.
+- The warehouse is referenced by its business unit code, not its id. A replaced warehouse keeps the same code, so the replacement keeps its links.
+- Links to an archived warehouse are kept but do not count towards the limits.
+- Known limitation: the three limits are checked before saving. Two requests at the same moment can both pass the check and go over a limit. Only an exact duplicate link is blocked, by a unique constraint. A fix would lock the store and warehouse rows before counting.
+- Known limitation: store and product are stored as plain ids without a foreign key. Deleting a store or product leaves its links behind.
