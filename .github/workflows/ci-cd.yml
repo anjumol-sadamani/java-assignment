@@ -1,8 +1,11 @@
 name: CI/CD
 
-# Runs only when code lands on main (a merge or a direct push to main).
-# workflow_dispatch allows a manual re-run from the Actions tab.
+# Runs on pull requests into main (build + tests before merging) and when code
+# lands on main (a merge or a direct push). The Docker image is published only
+# from main. workflow_dispatch allows a manual run from the Actions tab.
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
