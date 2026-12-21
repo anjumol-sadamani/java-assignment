@@ -57,7 +57,6 @@ Pros:
 Cons:
 - No documentation: clients have to read the code or guess.
 - Changes can break clients without anyone noticing.
-- Database classes are sent straight out as JSON.
 
 My preference:
 Every API should have a spec. For APIs other teams use, write the YAML first.
