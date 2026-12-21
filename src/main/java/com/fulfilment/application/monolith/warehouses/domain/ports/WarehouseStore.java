@@ -7,6 +7,8 @@ public interface WarehouseStore {
 
   List<Warehouse> getAll();
 
+  List<Warehouse> getAllActive();
+
   void create(Warehouse warehouse);
 
   void update(Warehouse warehouse);
@@ -14,4 +16,6 @@ public interface WarehouseStore {
   void remove(Warehouse warehouse);
 
   Warehouse findByBusinessUnitCode(String buCode);
+
+  Warehouse findActiveById(Long id);
 }

@@ -85,3 +85,10 @@ Have fun, and join the team of contributors!
 ## Troubleshooting
 
 Using **IntelliJ**, in case the generated code is not recognized and you have compilation failures, you may need to add `target/.../jaxrs` folder as "generated sources".
+
+## Assumptions
+
+- `PATCH /store/{id}` only changes the fields you send. Stock is an `int`, so "not sent" and `0` look the same. Because of this, PATCH can't set stock to `0`. Use PUT for that.
+- `POST /warehouse` returns `200` instead of `201`. The code generator doesn't copy status codes from the OpenAPI file, so the default `200` is used. Fixing this would need a change to the spec or the generator.
+- `/warehouse/{id}` uses the database id. GET only returns active warehouses. An unknown, non-numeric or already archived id returns `404`.
+- Replace (`POST /warehouse/{businessUnitCode}/replacement`) takes the business unit code from the URL. A code in the request body is ignored.
