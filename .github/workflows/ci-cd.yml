@@ -80,9 +80,12 @@ jobs:
       - name: Lowercase image name
         run: echo "IMAGE_NAME=${IMAGE_NAME,,}" >> "$GITHUB_ENV"
 
+      # The source label links the GHCR package to this repository, which is
+      # what lets this workflow's GITHUB_TOKEN publish to it.
       - name: Build image
         run: |
           docker build -f src/main/docker/Dockerfile.jvm \
+            --label "org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}" \
             -t "$IMAGE_NAME:${GITHUB_SHA::7}" \
             -t "$IMAGE_NAME:latest" .
 
