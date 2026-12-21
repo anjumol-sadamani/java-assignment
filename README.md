@@ -92,3 +92,11 @@ Using **IntelliJ**, in case the generated code is not recognized and you have co
 - `POST /warehouse` returns `200` instead of `201`. The code generator doesn't copy status codes from the OpenAPI file, so the default `200` is used. Fixing this would need a change to the spec or the generator.
 - `/warehouse/{id}` uses the database id. GET only returns active warehouses. An unknown, non-numeric or already archived id returns `404`.
 - Replace (`POST /warehouse/{businessUnitCode}/replacement`) takes the business unit code from the URL. A code in the request body is ignored.
+## Bonus: fulfilment
+
+- `POST /fulfilment` links a warehouse to a product for a store:
+  `{ "storeId": 1, "productId": 2, "warehouseBusinessUnitCode": "MWH.001" }`
+- `GET /fulfilment` lists all links.
+- Errors: `400` invalid request or limit reached, `404` unknown store/product/warehouse, `409` link already exists.
+- Archived warehouses can't get new links and don't count towards the limits.
+- Known limitation: two requests at the same moment can both pass a limit check.
