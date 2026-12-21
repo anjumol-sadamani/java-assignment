@@ -13,9 +13,10 @@ There are three approaches:
   an interface (WarehouseStore).
 
 I would change Store to use a repository like Product. Right now Store's
-database calls can't be mocked, so every test needs a real database. One
-approach instead of three also makes the code easier to follow. It's a small
-change, and the API and database stay the same.
+database calls can't be mocked, so every test needs a real database. It also
+removes Active Record, so there are only two approaches, each used for a clear
+reason: a repository for simple CRUD, and Warehouse-style for complex business
+logic. It's a small change, and the API and database stay the same.
 
 I wouldn't make everything like Warehouse. It fits Warehouse because it has
 real business rules. Store and Product are simple CRUD, so extra layers would
